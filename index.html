@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Vault | Bike Helmet Shop</title>
+    <style>
+        :root {
+            --bg: #f5efe4;
+            --surface: #fffaf2;
+            --surface-strong: #111111;
+            --panel: #eadfce;
+            --text: #1b1b1b;
+            --muted: #675f57;
+            --accent: #d94f04;
+            --accent-dark: #9f3200;
+            --accent-soft: #ffd7c2;
+            --line: rgba(27, 27, 27, 0.12);
+            --success: #1b8a5a;
+            --shadow: 0 18px 45px rgba(50, 35, 12, 0.12);
+            --radius-lg: 28px;
+            --radius-md: 18px;
+            --radius-sm: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(217, 79, 4, 0.18), transparent 30%),
+                linear-gradient(180deg, #fff9f1 0%, var(--bg) 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .page-shell {
+            width: min(1200px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 24px 0 48px;
+        }
+
+        .topbar,
+        .hero,
+        .highlights,
+        .catalog,
+        .review-banner,
+        .cta-banner {
+            margin-bottom: 26px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 22px;
+            background: rgba(255, 250, 242, 0.78);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 12px;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-mark {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--accent), #ff9358);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .brand h1 {
+            font-size: 1.05rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .cart-pill {
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            background: var(--surface-strong);
+            color: white;
+            font-weight: 700;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 22px;
+        }
+
+        .hero-copy,
+        .hero-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-copy {
+            background: linear-gradient(135deg, #181716, #332620 58%, #7a3307 100%);
+            color: white;
+            padding: 44px;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .hero-copy::after {
+            content: "";
+            position: absolute;
+            inset: auto -30px -70px auto;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 179, 142, 0.14);
+            z-index: -1;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 8px 14px;
+            margin-bottom: 18px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffd4b7;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero-copy h2 {
+            font-size: clamp(2.2rem, 4vw, 4.5rem);
+            line-height: 0.95;
+            margin-bottom: 16px;
+        }
+
+        .hero-copy p {
+            max-width: 560px;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            border: none;
+            cursor: pointer;
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff7c36, var(--accent));
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .stat {
+            padding: 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+        }
+
+        .stat span {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, var(--surface) 0%, #f0dfca 100%);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .hero-art {
+            min-height: 320px;
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .helmet-visual {
+            width: min(100%, 370px);
+            aspect-ratio: 1 / 1;
+            border-radius: 42% 58% 58% 42% / 44% 40% 60% 56%;
+            background:
+                radial-gradient(circle at 35% 32%, #ffffff, #b8c3ca 25%, #51565b 42%, #1f2528 66%, #131718 100%);
+            position: relative;
+            box-shadow: inset -22px -18px 35px rgba(255, 255, 255, 0.12),
+                        inset 20px 20px 40px rgba(0, 0, 0, 0.38),
+                        0 32px 55px rgba(0, 0, 0, 0.2);
+        }
+
+        .helmet-visual::before {
+            content: "";
+            position: absolute;
+            width: 44%;
+            height: 22%;
+            left: 16%;
+            top: 52%;
+            border-radius: 40px;
+            background: linear-gradient(90deg, rgba(20, 20, 20, 0.98), rgba(80, 108, 125, 0.8));
+            transform: skewX(-12deg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .helmet-visual::after {
+            content: "";
+            position: absolute;
+            width: 48%;
+            height: 10%;
+            left: 34%;
+            bottom: 8%;
+            border-radius: 40px;
+            background: #171717;
+        }
+
+        .floating-tag {
+            position: absolute;
+            padding: 10px 14px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(10px);
+            font-weight: 700;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
+        }
+
+        .tag-top {
+            top: 24px;
+            right: 10px;
+        }
+
+        .tag-bottom {
+            bottom: 26px;
+            left: 12px;
+        }
+
+        .hero-card footer {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 18px;
+            padding-top: 18px;
+        }
+
+        .price-callout small,
+        .section-title p,
+        .feature-box p,
+        .product-card p,
+        .review-banner p,
+        .newsletter p {
+            color: var(--muted);
+        }
+
+        .price-callout strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--accent-dark);
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .section-title h3 {
+            font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+            margin-bottom: 8px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(27, 27, 27, 0.08);
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .feature-box {
+            padding: 22px;
+            border-radius: 24px;
+            background: rgba(255, 250, 242, 0.8);
+            border: 1px solid rgba(27, 27, 27, 0.08);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-box span {
+            display: inline-grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            background: var(--accent-soft);
+            font-weight: 800;
+            color: var(--accent-dark);
+        }
+
+        .feature-box h4 {
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .product-card {
+            background: rgba(255, 250, 242, 0.84);
+            border: 1px solid rgba(27, 27, 27, 0.08);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 45px rgba(50, 35, 12, 0.18);
+        }
+
+        .product-image {
+            padding: 26px;
+            aspect-ratio: 1 / 1;
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .style-carbon { background: linear-gradient(180deg, #f2f0ec, #d7dadb); }
+        .style-neon { background: linear-gradient(180deg, #fff4c7, #ffc060); }
+        .style-urban { background: linear-gradient(180deg, #dfeaf3, #adc1d0); }
+        .style-race { background: linear-gradient(180deg, #ffe4de, #ff9f84); }
+
+        .mini-helmet {
+            width: 72%;
+            aspect-ratio: 1 / 1;
+            border-radius: 44% 56% 54% 46% / 38% 44% 56% 62%;
+            position: relative;
+            box-shadow: inset -14px -12px 24px rgba(255, 255, 255, 0.18),
+                        inset 14px 14px 28px rgba(0, 0, 0, 0.18),
+                        0 18px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .mini-helmet::before {
+            content: "";
+            position: absolute;
+            width: 38%;
+            height: 18%;
+            left: 17%;
+            top: 49%;
+            border-radius: 999px;
+            background: rgba(15, 15, 15, 0.95);
+            transform: skewX(-12deg);
+        }
+
+        .mini-helmet::after {
+            content: "";
+            position: absolute;
+            width: 42%;
+            height: 9%;
+            left: 40%;
+            bottom: 8%;
+            border-radius: 999px;
+            background: rgba(20, 20, 20, 0.95);
+        }
+
+        .helmet-carbon { background: radial-gradient(circle at 35% 30%, #ffffff, #a9b1b7 28%, #565d63 48%, #171b1e 100%); }
+        .helmet-neon { background: radial-gradient(circle at 35% 30%, #fffbe5, #ffe279 26%, #ffb21f 48%, #7b3f00 100%); }
+        .helmet-urban { background: radial-gradient(circle at 35% 30%, #ffffff, #b6d0de 28%, #607988 48%, #23303a 100%); }
+        .helmet-race { background: radial-gradient(circle at 35% 30%, #fff4ef, #ffb7a7 28%, #ff6e4b 48%, #7a1800 100%); }
+
+        .badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .product-body {
+            padding: 22px;
+        }
+
+        .product-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .product-meta span {
+            color: var(--accent-dark);
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .product-body h4 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .specs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 14px 0 18px;
+        }
+
+        .specs b {
+            padding: 8px 10px;
+            border-radius: 999px;
+            background: var(--panel);
+            color: #4e443b;
+            font-size: 0.8rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-footer strong {
+            font-size: 1.35rem;
+        }
+
+        .add-cart {
+            background: var(--surface-strong);
+            color: white;
+        }
+
+        .review-banner,
+        .cta-banner {
+            padding: 28px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .review-banner {
+            background: linear-gradient(135deg, #fff9f1, #f0decb);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .review-score {
+            text-align: right;
+        }
+
+        .review-score strong {
+            display: block;
+            font-size: 2.8rem;
+            color: var(--accent-dark);
+        }
+
+        .cta-banner {
+            background: linear-gradient(135deg, #1f1d1b, #3a251a 58%, #a1410b 100%);
+            color: white;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .newsletter h3 {
+            font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+            margin-bottom: 10px;
+        }
+
+        .newsletter-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-actions input {
+            min-width: 260px;
+            padding: 14px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .newsletter-actions input::placeholder {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .newsletter-actions button {
+            background: #ffd9c4;
+            color: #7e2900;
+        }
+
+        @media (max-width: 980px) {
+            .hero,
+            .review-banner,
+            .cta-banner {
+                grid-template-columns: 1fr;
+            }
+
+            .highlights,
+            .catalog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .topbar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-shell {
+                width: min(100% - 18px, 1200px);
+                padding-top: 18px;
+            }
+
+            .topbar,
+            .hero-copy,
+            .hero-card,
+            .feature-box,
+            .product-card,
+            .review-banner,
+            .cta-banner {
+                border-radius: 22px;
+            }
+
+            .hero-copy,
+            .hero-card,
+            .review-banner,
+            .cta-banner {
+                padding: 22px;
+            }
+
+            .hero-stats,
+            .highlights,
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-copy h2 {
+                line-height: 1;
+            }
+
+            .newsletter-actions input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">VV</div>
+                <div>
+                    <h1>Velocity Vault</h1>
+                    <p>Performance bike helmets for city, trail, and race day.</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#shop">Shop</a>
+                <a href="#features">Features</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#offers">Offers</a>
+            </nav>
+            <div class="cart-pill">Cart <span id="cart-count">0</span></div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">2026 Helmet Drop</span>
+                <h2>Ride Hard.<br>Land Safe.<br>Look Fast.</h2>
+                <p>Discover lightweight, certified bike helmets designed for weekend riders, daily commuters, and podium chasers. Every model balances ventilation, impact protection, and standout style.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#shop">Shop Helmets</a>
+                    <a class="btn btn-secondary" href="#offers">See Bundle Deals</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <strong>4.9/5</strong>
+                        <span>Rider rating</span>
+                    </div>
+                    <div class="stat">
+                        <strong>350g</strong>
+                        <span>Ultralight builds</span>
+                    </div>
+                    <div class="stat">
+                        <strong>48 hrs</strong>
+                        <span>Fast dispatch</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="hero-art">
+                    <div class="helmet-visual"></div>
+                    <div class="floating-tag tag-top">MIPS Ready</div>
+                    <div class="floating-tag tag-bottom">Crash-tested shell</div>
+                </div>
+                <footer>
+                    <div class="price-callout">
+                        <small>Featured model</small>
+                        <strong>$149</strong>
+                    </div>
+                    <button class="btn btn-primary add-cart" data-product="Apex Carbon" data-price="149">Add Apex Carbon</button>
+                </footer>
+            </div>
+        </section>
+
+        <section class="highlights" id="features">
+            <article class="feature-box">
+                <span>01</span>
+                <h4>Certified Protection</h4>
+                <p>CPSC-compliant shells with shock-diffusing liner systems for confident daily riding.</p>
+            </article>
+            <article class="feature-box">
+                <span>02</span>
+                <h4>Cooler Venting</h4>
+                <p>Deep airflow channels keep heat low on long climbs and hot city commutes.</p>
+            </article>
+            <article class="feature-box">
+                <span>03</span>
+                <h4>Precision Fit</h4>
+                <p>Dial-adjust retention with soft interior padding for a secure, pressure-free fit.</p>
+            </article>
+            <article class="feature-box">
+                <span>04</span>
+                <h4>Free Returns</h4>
+                <p>Try the fit at home with a 14-day return window and easy exchange support.</p>
+            </article>
+        </section>
+
+        <section class="catalog" id="shop">
+            <div class="section-head">
+                <div class="section-title">
+                    <h3>Best-Selling Bike Helmets</h3>
+                    <p>Built for road speed, urban commutes, mountain trails, and all-day comfort.</p>
+                </div>
+                <div class="chips">
+                    <span class="chip">Road</span>
+                    <span class="chip">MTB</span>
+                    <span class="chip">Urban</span>
+                    <span class="chip">Kids</span>
+                </div>
+            </div>
+
+            <div class="catalog-grid">
+                <article class="product-card">
+                    <div class="product-image style-carbon">
+                        <div class="badge">Top Rated</div>
+                        <div class="mini-helmet helmet-carbon"></div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-meta">
+                            <span>Race Series</span>
+                            <small>18 vents</small>
+                        </div>
+                        <h4>Apex Carbon Pro</h4>
+                        <p>Featherweight aerodynamic shell for fast road rides and endurance training.</p>
+                        <div class="specs">
+                            <b>MIPS</b>
+                            <b>340g</b>
+                            <b>Matte Black</b>
+                        </div>
+                        <div class="product-footer">
+                            <strong>$149</strong>
+                            <button class="btn add-cart" data-product="Apex Carbon Pro" data-price="149">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image style-neon">
+                        <div class="badge">Night Ride</div>
+                        <div class="mini-helmet helmet-neon"></div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-meta">
+                            <span>Commuter</span>
+                            <small>LED mount</small>
+                        </div>
+                        <h4>Metro Glow X</h4>
+                        <p>High-visibility commuter helmet with reflective detailing and smooth city style.</p>
+                        <div class="specs">
+                            <b>Reflective</b>
+                            <b>365g</b>
+                            <b>Hi-Vis</b>
+                        </div>
+                        <div class="product-footer">
+                            <strong>$99</strong>
+                            <button class="btn add-cart" data-product="Metro Glow X" data-price="99">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image style-urban">
+                        <div class="badge">Trail Pick</div>
+                        <div class="mini-helmet helmet-urban"></div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-meta">
+                            <span>MTB Trail</span>
+                            <small>Visor included</small>
+                        </div>
+                        <h4>Ridge Line Air</h4>
+                        <p>Extended rear coverage and stable fit for rough tracks, jumps, and gravel loops.</p>
+                        <div class="specs">
+                            <b>Trail Visor</b>
+                            <b>390g</b>
+                            <b>Sky Slate</b>
+                        </div>
+                        <div class="product-footer">
+                            <strong>$129</strong>
+                            <button class="btn add-cart" data-product="Ridge Line Air" data-price="129">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image style-race">
+                        <div class="badge">New Drop</div>
+                        <div class="mini-helmet helmet-race"></div>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-meta">
+                            <span>Youth Fit</span>
+                            <small>XS-L sizes</small>
+                        </div>
+                        <h4>Sprint Junior</h4>
+                        <p>Protective, comfortable, and colorful helmet made for young riders on the move.</p>
+                        <div class="specs">
+                            <b>Easy Dial</b>
+                            <b>310g</b>
+                            <b>Coral Red</b>
+                        </div>
+                        <div class="product-footer">
+                            <strong>$79</strong>
+                            <button class="btn add-cart" data-product="Sprint Junior" data-price="79">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="review-banner" id="reviews">
+            <div>
+                <div class="section-title">
+                    <h3>Trusted by Everyday Riders</h3>
+                    <p>"The fit dial is excellent and the airflow is noticeably better than my old helmet." Riders across road, gravel, and city routes keep coming back for comfort and confidence.</p>
+                </div>
+            </div>
+            <div class="review-score">
+                <strong>4.9</strong>
+                <p>Average score from 2,400+ verified orders</p>
+            </div>
+        </section>
+
+        <section class="cta-banner" id="offers">
+            <div class="newsletter">
+                <h3>Helmet + Light Bundle Save 20%</h3>
+                <p>Join the mailing list for launch alerts, limited colorways, and weekend-only bundle codes.</p>
+            </div>
+            <div class="newsletter-actions">
+                <input type="email" placeholder="Enter your email">
+                <button class="btn">Join Now</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const cartCount = document.getElementById("cart-count");
+        const cartButtons = document.querySelectorAll(".add-cart");
+        let totalItems = 0;
+
+        cartButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                totalItems += 1;
+                cartCount.textContent = totalItems;
+                const originalText = button.textContent;
+                button.textContent = "Added";
+                button.style.background = "var(--success)";
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = "";
+                }, 900);
+            });
+        });
+    </script>
+</body>
+</html>
